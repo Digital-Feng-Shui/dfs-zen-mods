@@ -23,9 +23,16 @@ REPO = Path(__file__).resolve().parent.parent
 
 
 def zen_running_with(profile: Path) -> bool:
-    """Zen's helper processes carry the profile path in their arguments, so a profile is in use while any process names it."""
+    """True while any Zen that may use this profile is alive. Zen's helper processes name the profile, but the main
+    process of a normal start doesn't, and it keeps saving files (prefs.js, sessions) for seconds after the helpers
+    are gone (30 Nov: it wrote 8 s after them, over the update). So: any Zen main process without another profile
+    named, or any process naming this one."""
     out = subprocess.run(["ps", "-axo", "args="], capture_output=True, text=True).stdout
-    return any(str(profile) in line and "update-my-zen" not in line for line in out.splitlines())  # not this script itself
+    for line in out.splitlines():
+        if "update-my-zen" in line: continue  # not this script itself
+        if str(profile) in line: return True
+        if "/Zen.app/Contents/MacOS/zen" in line and "-profile" not in line: return True  # the main app, default profile
+    return False
 
 
 def build_stylesheet(profile: Path, mods: dict) -> str:
@@ -89,7 +96,7 @@ def main():
     if "--now" not in sys.argv:
         print("Waiting for Zen to close (Cmd Q in Zen); a small window says when to open it again…", flush=True)
         while zen_running_with(profile): time.sleep(1)
-        time.sleep(2)  # Zen writes its files on the way out
+        time.sleep(3)  # and a moment more for the file system
     add = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--add"]  # --add dfs-minimal-menus
     done = update(profile, add)
     sets = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--set"]  # --set mod.dfs-quiet.hide-newtab=true
