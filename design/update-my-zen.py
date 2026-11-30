@@ -2,6 +2,7 @@
 
   python3 -I design/update-my-zen.py "<profile folder>"          waits until Zen is closed, then updates
   python3 -I design/update-my-zen.py "<profile folder>" --now    profile must already be closed (no waiting)
+  ... --set <pref>=<value>  also switches a mod setting (e.g. --set mod.dfs-quiet.hide-newtab=true)
   ... --add <mod folder>   also puts in a mod that isn't there yet, switched on (e.g. --add dfs-minimal-menus)
   ... --zen-menus   also lets Zen draw its own menus (widget.macos.native-context-menus and native-anchored-menus false), which
                     DFS Calm's "Shorter right-click menus" needs on a Mac
@@ -91,6 +92,17 @@ def main():
         time.sleep(2)  # Zen writes its files on the way out
     add = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--add"]  # --add dfs-minimal-menus
     done = update(profile, add)
+    sets = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--set"]  # --set mod.dfs-quiet.hide-newtab=true
+    if sets:
+        prefs = profile / "prefs.js"; text = prefs.read_text()
+        shutil.copy(prefs, prefs.with_name(prefs.name + ".before-dfs-update"))
+        for item in sets:
+            name, value = item.split("=", 1)
+            v = "true" if value == "true" else "false" if value == "false" else json.dumps(value)
+            line = f'user_pref("{name}", {v});'
+            text = re.sub(r'user_pref\("' + re.escape(name) + r'", [^\n]*\);', line, text) if f'"{name}"' in text else text.rstrip("\n") + "\n" + line + "\n"
+            done.append(f"{name} = {value}")
+        prefs.write_text(text)
     if "--zen-menus" in sys.argv:
         prefs = profile / "prefs.js"; text = prefs.read_text()
         shutil.copy(prefs, prefs.with_name(prefs.name + ".before-dfs-update"))
