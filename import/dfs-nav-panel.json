@@ -1,14 +1,14 @@
 {
   "6d6f6473-6466-7320-6e61-763030303031": {
     "id": "6d6f6473-6466-7320-6e61-763030303031",
-    "name": "DFS Nav Panel",
-    "description": "Your recent tabs as big previews on one dark card, centred on the page. A calmer Ctrl Tab.",
+    "name": "DFS Improved Control+Tab",
+    "description": "A better Ctrl Tab: your recent tabs as big previews in a grid, centred on the page.",
     "homepage": "https://github.com/Digital-Feng-Shui/dfs-zen-mods/tree/main/dfs-nav-panel",
     "style": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-nav-panel/chrome.css",
     "readme": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-nav-panel/readme.md",
     "preferences": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-nav-panel/preferences.json",
     "author": "Digital Feng Shui",
-    "version": "0.10.6",
+    "version": "0.10.7",
     "image": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-nav-panel/image.png",
     "tags": [
       "ctrl-tab",

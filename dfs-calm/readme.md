@@ -1,6 +1,6 @@
 # DFS Calm
 
-A calmer Zen for everyone, with nothing to learn first. Eight settings in Settings > Mods > DFS Calm. Works on its own: with DFS Quiet off you keep the URL bar and the back, forward and reload buttons, tidy and faint until you hover.
+A calmer Zen for everyone, with nothing to learn first. Eight settings in Settings > Mods > DFS Calm. Works on its own: with DFS Hotkey Mode off you keep the URL bar and the back, forward and reload buttons, tidy and faint until you hover.
 
 ## Settings
 - **Selected tab.** Edge (the default): a thin ring around the tab you're on, with the same rounded corners as the Essentials, and a brighter name. Glass: the tab lifts off the sidebar like a pane of glass. Clear: almost clear glass that catches the light, with a rim that is bright at the top left, like the glass in macOS 26. Zen's own: no change.
@@ -12,6 +12,6 @@ A calmer Zen for everyone, with nothing to learn first. Eight settings in Settin
 - **Hide the link preview.** The address bottom left that shows where a link goes while you hover it. Switch it off if you like to check a link before you click.
 - **Tidy top and bottom rows.** The stoplights, the top buttons, the space icons and the + share one 13px margin from the corners, with 12px above and below the Essentials, and Essentials icons a little bigger (18px).
 
-Replaces the Ghost Tabs, Tab Text Size, Better Tab Indicators and Disable Status Bar mods. Ready for the next level? Add DFS Quiet.
+Replaces the Ghost Tabs, Tab Text Size, Better Tab Indicators and Disable Status Bar mods. Ready for the next level? Add DFS Hotkey Mode.
 
 By Digital Feng Shui. v1.8.1, 2 Dec 2026.

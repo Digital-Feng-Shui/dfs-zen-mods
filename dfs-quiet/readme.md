@@ -1,6 +1,6 @@
-# DFS Quiet
+# DFS Hotkey Mode (was DFS Quiet)
 
-The next level after DFS Calm, for people who use the keyboard: switch it on once ⌘T and ⌘L are habits. Three settings in Settings > Mods > DFS Quiet.
+For people who use hotkeys instead of the sidebar: it removes everything a shortcut already does. The next step after DFS Calm: switch it on once ⌘T and ⌘L are habits. Three settings in Settings > Mods > DFS Hotkey Mode.
 
 ## Settings
 - **Hide buttons a shortcut covers.** Back and forward (two-finger swipe, the mouse's side buttons, Cmd [ and Cmd ]), reload (Cmd R), the sidebar button (Toggle Compact Mode, Cmd S), copy link (Cmd Shift C) and reader view.
@@ -9,4 +9,4 @@ The next level after DFS Calm, for people who use the keyboard: switch it on onc
 
 Replaces the Back Fwd Always Hidden mod. The link preview setting moved to DFS Calm.
 
-By Digital Feng Shui. v0.20, 2 Dec 2026.
+By Digital Feng Shui. v0.20.1, 2 Dec 2026.

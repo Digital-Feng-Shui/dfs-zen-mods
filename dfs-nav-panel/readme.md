@@ -1,4 +1,4 @@
-# DFS Nav Panel
+# DFS Improved Control+Tab (was DFS Nav Panel)
 
 A calmer Ctrl Tab panel. Your recent tabs show as big page previews on one dark card, centred on the page (beside the sidebar, or the whole screen when the sidebar is hidden). Each tab's icon sits on a white tile in the corner of its preview, with the name centred underneath; known sites get a short name (Sites - Webflow reads Webflow). The tab you'll land on lifts with a light ring. Corners match the corners of the page in Zen.
 
@@ -10,4 +10,4 @@ Settings:
 
 Replaces the Better CtrlTab Panel mod.
 
-By Digital Feng Shui. v0.10.6, 14 Nov 2026.
+By Digital Feng Shui. v0.10.7, 2 Dec 2026.

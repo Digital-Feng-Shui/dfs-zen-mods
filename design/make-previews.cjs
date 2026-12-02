@@ -9,8 +9,8 @@ const { chromium } = require("playwright-core");
 const root = path.resolve(__dirname, "..");
 const MODS = {
   "dfs-calm": { name: "DFS Calm", line: "A calmer sidebar for everyone: a clear selected tab, sleeping tabs that fade, one text size, tidy margins." },
-  "dfs-quiet": { name: "DFS Quiet", line: "For keyboard people: no buttons a shortcut covers, and the URL bar only when you call it with ⌘T or ⌘L." },
-  "dfs-nav-panel": { name: "DFS Nav Panel", line: "A calmer Ctrl Tab: your recent tabs as big previews on one dark card, centred on the page." },
+  "dfs-quiet": { name: "DFS Hotkey Mode", line: "For people who use hotkeys instead of the sidebar: removes everything a shortcut already does." },
+  "dfs-nav-panel": { name: "DFS Improved Control+Tab", line: "A better Ctrl Tab: your recent tabs as big previews in a grid, centred on the page." },
 };
 const CROP = {
   "dfs-calm": { x: 0, y: 66, w: 950, h: 1264 },        // the sidebar, from the window buttons to the last tab
