@@ -79,7 +79,7 @@ return (async () => {
   const resetAll = async () => { for (const [p, v] of Object.entries(DEFAULTS)) typeof v === "boolean" ? prefs.setBoolPref(p, v) : prefs.setStringPref(p, v); tick(); await wait(600); tick(); };
   const DEFAULTS = { "mod.dfs-calm.selected-tab": "edge", "mod.dfs-calm.ghost-tabs": "grey", "mod.dfs-calm.tab-text": "12",
     "mod.dfs-calm.space-heading": true, "mod.dfs-calm.faint-buttons": true, "mod.dfs-calm.hide-link-preview": true,
-    "mod.dfs-calm.tidy-rows": true, "mod.dfs-quiet.hide-buttons": true, "mod.dfs-quiet.hide-newtab": false, "mod.dfs-quiet.hide-urlbar": true,
+    "mod.dfs-calm.tidy-rows": true, "mod.dfs-calm.hide-library": true, "mod.dfs-quiet.hide-buttons": true, "mod.dfs-quiet.hide-newtab": false, "mod.dfs-quiet.hide-urlbar": true,
     "mod.dfs-nav.grid": "9", "mod.dfs-nav.close-hint": true, "mod.dfs-menus.close-tab": false, "mod.dfs-menus.new-tab": false, "mod.dfs-menus.live-folder": false, "mod.dfs-menus.profile": false };
   await resetAll();
   // Nav Panel centres its card on the screen, so the window must fill it (a demo window sometimes opens shorter).
@@ -134,6 +134,8 @@ return (async () => {
   for (const id of ["zen-create-new-button", "zen-toggle-compact-mode"]) ok(`Calm: #${id} faint until hover`, cs($("#" + id))?.opacity === "0.3", cs($("#" + id))?.opacity);
   ok("Calm: extensions button shown (faint)", cs($("#zen-sidebar-top-buttons #unified-extensions-button"))?.display === "flex", cs($("#zen-sidebar-top-buttons #unified-extensions-button"))?.display);
   ok("Calm: link preview hidden", cs($("#statuspanel"))?.display === "none", cs($("#statuspanel"))?.display);
+  ok("Calm: library button hidden", cs($("#zen-library-button"))?.display === "none", cs($("#zen-library-button"))?.display);
+  for (const id of ["back-button", "forward-button", "reload-button"]) { const b = $("#" + id); if (b && cs(b).display !== "none") ok(`Calm: #${id} faint`, parseFloat(cs(b).opacity) <= 0.5, cs(b).opacity); }
   const top = box($("#zen-sidebar-top-buttons")), ess = box($(".zen-essentials-container")), foot = box($("#zen-sidebar-foot-buttons"));
   const essIcon = box(gBrowser.tabs.find(t => t.hasAttribute("zen-essential"))?.querySelector(".tab-icon-image"));
   const lights = box($(".titlebar-buttonbox-container")) || box($(".titlebar-buttonbox"));
@@ -218,6 +220,9 @@ return (async () => {
   gURLBar.handleRevert(); gURLBar.view.close(); gURLBar.blur(); await wait(600);
   await setPref("mod.dfs-quiet.hide-urlbar", false);
   ok("Quiet setting: URL bar off gives the row back", navbar() > 0, navbar());
+  const nb = $("#nav-bar").getBoundingClientRect(), firstEss = gBrowser.tabs.find(t => t.hasAttribute("zen-essential"))?.getBoundingClientRect();
+  const essGap = firstEss ? Math.round(firstEss.top - nb.bottom) : null;
+  ok("Calm: 12px between the URL bar and the Essentials (Quiet's bar shown)", essGap !== null && essGap >= 9 && essGap <= 15, `${essGap}px`);
   const newTabRow = () => $("#tabs-newtab-button") ? cs($("#tabs-newtab-button")).display : "missing";
   const ntDefault = newTabRow(); await setPref("mod.dfs-quiet.hide-newtab", true); const ntOn = newTabRow(); await setPref("mod.dfs-quiet.hide-newtab", false);
   ok("Quiet setting: Hide + New Tab (off by default)", ntDefault !== "none" && ntOn === "none", `default ${ntDefault}, switched on ${ntOn}`);

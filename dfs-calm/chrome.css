@@ -154,11 +154,14 @@
   }
   #zen-toggle-compact-mode,
   #zen-sidebar-top-buttons #unified-extensions-button,
+  #zen-sidebar-top-buttons :is(#back-button, #forward-button, #stop-reload-button, #reload-button),
   #zen-create-new-button {
     opacity: var(--dfsc-faint);
     transition: opacity 0.15s ease !important;
   }
-  #zen-sidebar-top-buttons:hover :is(#zen-toggle-compact-mode, #unified-extensions-button),
+  /* back, forward and reload too (1.8, Rim 2 Dec: with DFS Quiet off, reload sat bright in the corner) */
+  #zen-sidebar-top-buttons:hover :is(#zen-toggle-compact-mode, #unified-extensions-button, #back-button, #forward-button,
+                                     #stop-reload-button, #reload-button),
   #zen-sidebar-top-buttons #unified-extensions-button[open],
   #zen-sidebar-foot-buttons:hover #zen-create-new-button {
     opacity: 1;
@@ -196,6 +199,11 @@
     padding-top: 0 !important;
     padding-bottom: 0 !important;
     margin-top: -2px !important;
+  }
+  /* With the URL bar row showing (DFS Quiet off), the Essentials keep the same 12px under it as under the stoplights
+     (1.8: they touched the bar). DFS Quiet's closed row sets its own margin, which wins. */
+  :root[zen-single-toolbar="true"] #nav-bar {
+    margin-bottom: 14px !important;
   }
   .zen-current-workspace-indicator {
     margin-top: -6px !important;
@@ -269,3 +277,10 @@
   }
 }
 
+/* The library button at the far left of the bottom row goes (1.8, Rim 2 Dec; it was part of DFS Quiet). History is
+   Cmd Shift H, downloads Cmd Shift J. */
+@media (-moz-pref("mod.dfs-calm.hide-library")) {
+  #zen-library-button {
+    display: none !important;
+  }
+}

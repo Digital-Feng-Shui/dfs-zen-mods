@@ -81,5 +81,11 @@
     "label": "Tidy top and bottom rows",
     "type": "checkbox",
     "defaultValue": true
+  },
+  {
+    "property": "mod.dfs-calm.hide-library",
+    "label": "Hide the library button",
+    "type": "checkbox",
+    "defaultValue": true
   }
 ]

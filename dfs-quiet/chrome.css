@@ -3,8 +3,8 @@
    or Cmd [ and Cmd ], reload = Cmd R, copy URL = Cmd Shift C, history = Cmd Shift H, hide/show the sidebar =
    Toggle Compact Mode (Cmd S by default), open the URL bar = Cmd L or Cmd T. */
 
-/* Buttons a shortcut or gesture covers go: back and forward, reload, the sidebar button, copy link, reader view and
-   the library. Back, forward and their divider come back while you customise the toolbar, so they can still be moved. */
+/* Buttons a shortcut or gesture covers go: back and forward, reload, the sidebar button, copy link, reader view.
+   (The library button moved to DFS Calm in 0.19.) Back, forward and their divider come back while you customise the toolbar, so they can still be moved. */
 @media (-moz-pref("mod.dfs-quiet.hide-buttons")) {
   :root:not([customizing]) :is(#back-button, #forward-button, #zen-sidebar-top-buttons-separator),
   #stop-reload-button,
@@ -12,8 +12,7 @@
   #zen-expand-sidebar-button,
   #sidebar-button,
   #zen-copy-url-button,
-  #reader-mode-button,
-  #zen-library-button {
+  #reader-mode-button {
     display: none !important;
   }
 }

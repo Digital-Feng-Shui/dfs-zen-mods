@@ -8,14 +8,14 @@
     "readme": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-calm/readme.md",
     "preferences": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-calm/preferences.json",
     "author": "Digital Feng Shui",
-    "version": "1.7.1",
+    "version": "1.8.0",
     "image": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-calm/image.png",
     "tags": [
       "calm",
       "tabs"
     ],
     "createdAt": "2026-11-02",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-02"
   },
   "6d6f6473-6466-7320-7175-696574303031": {
     "id": "6d6f6473-6466-7320-7175-696574303031",
@@ -26,14 +26,15 @@
     "readme": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-quiet/readme.md",
     "preferences": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-quiet/preferences.json",
     "author": "Digital Feng Shui",
-    "version": "0.18.0",
+    "version": "0.19.0",
+    "defaultEnabled": false,
     "image": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-quiet/image.png",
     "tags": [
       "quiet",
       "keyboard"
     ],
     "createdAt": "2026-10-31",
-    "updatedAt": "2026-11-27"
+    "updatedAt": "2026-12-02"
   },
   "6d6f6473-6466-7320-6e61-763030303031": {
     "id": "6d6f6473-6466-7320-6e61-763030303031",
@@ -63,7 +64,6 @@
     "preferences": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-minimal-menus/preferences.json",
     "author": "Digital Feng Shui",
     "version": "1.4.1",
-    "defaultEnabled": false,
     "image": "",
     "tags": [
       "menus",
