@@ -145,13 +145,9 @@
 
 /* ---------- Frame ---------- */
 
-/* The compact mode button, the extensions button (the puzzle piece, which Zen hides by default; this sheet is a
-   user sheet, so it wins over zen.theme.hide-unified-extensions-button) and the + stay faint until the mouse is
-   on their row. */
+/* The compact mode button, the extensions button (when DFS Quiet shows it in the top row; with the URL bar showing,
+   Zen keeps extensions in the bar and hides this one, 1.8.1) and the + stay faint until the mouse is on their row. */
 @media (-moz-pref("mod.dfs-calm.faint-buttons")) {
-  #zen-sidebar-top-buttons #unified-extensions-button {
-    display: flex !important;
-  }
   #zen-toggle-compact-mode,
   #zen-sidebar-top-buttons #unified-extensions-button,
   #zen-sidebar-top-buttons :is(#back-button, #forward-button, #stop-reload-button, #reload-button),

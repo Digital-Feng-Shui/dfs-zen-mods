@@ -23,6 +23,12 @@
    No page open yet (Zen's empty tab, root [zen-has-empty-tab]): Zen focuses the bar in place, so the row would show;
    it stays closed there too and only opens once you type (usertyping), so you never type into a hidden bar. */
 @media (-moz-pref("mod.dfs-quiet.hide-urlbar")) {
+  /* With the bar closed, its extensions button is out of reach, so the puzzle piece shows in the top row (Zen hides it
+     there by default; a user sheet wins over zen.theme.hide-unified-extensions-button). Moved here from DFS Calm in
+     0.20 (Rim 2 Dec: with Calm alone the bar already has it). */
+  #zen-sidebar-top-buttons #unified-extensions-button {
+    display: flex !important;
+  }
   :root[zen-single-toolbar="true"] #nav-bar:not(:has(#urlbar:is([open], [focused], [breakout-extend]):not([zen-newtab], [zen-floating-urlbar]))),
   :root[zen-single-toolbar="true"][zen-has-empty-tab="true"] #nav-bar:not(:has(#urlbar[usertyping])) {
     height: 0 !important;

@@ -132,7 +132,7 @@ return (async () => {
   const pending = gBrowser.tabs.find(t => t.hasAttribute("pending") && !t.hasAttribute("zen-essential"));
   ok("Calm: sleeping tabs fade, grey icons", pending ? cs(pending).opacity === "0.5" && /grayscale/.test(cs(pending).filter) : null, pending ? `${cs(pending).opacity} ${cs(pending).filter}` : "no sleeping tab to test");
   for (const id of ["zen-create-new-button", "zen-toggle-compact-mode"]) ok(`Calm: #${id} faint until hover`, cs($("#" + id))?.opacity === "0.3", cs($("#" + id))?.opacity);
-  ok("Calm: extensions button shown (faint)", cs($("#zen-sidebar-top-buttons #unified-extensions-button"))?.display === "flex", cs($("#zen-sidebar-top-buttons #unified-extensions-button"))?.display);
+  ok("Quiet: extensions button in the top row while the bar is closed (faint by Calm)", cs($("#zen-sidebar-top-buttons #unified-extensions-button"))?.display === "flex" && parseFloat(cs($("#zen-sidebar-top-buttons #unified-extensions-button")).opacity) <= 0.5, cs($("#zen-sidebar-top-buttons #unified-extensions-button"))?.display + " " + cs($("#zen-sidebar-top-buttons #unified-extensions-button"))?.opacity);
   ok("Calm: link preview hidden", cs($("#statuspanel"))?.display === "none", cs($("#statuspanel"))?.display);
   ok("Calm: library button hidden", cs($("#zen-library-button"))?.display === "none", cs($("#zen-library-button"))?.display);
   for (const id of ["back-button", "forward-button", "reload-button"]) { const b = $("#" + id); if (b && cs(b).display !== "none") ok(`Calm: #${id} faint`, parseFloat(cs(b).opacity) <= 0.5, cs(b).opacity); }
@@ -220,6 +220,7 @@ return (async () => {
   gURLBar.handleRevert(); gURLBar.view.close(); gURLBar.blur(); await wait(600);
   await setPref("mod.dfs-quiet.hide-urlbar", false);
   ok("Quiet setting: URL bar off gives the row back", navbar() > 0, navbar());
+  ok("Quiet setting: URL bar off, extensions back in the bar only", cs($("#zen-sidebar-top-buttons #unified-extensions-button"))?.display === "none", cs($("#zen-sidebar-top-buttons #unified-extensions-button"))?.display);
   const nb = $("#nav-bar").getBoundingClientRect(), firstEss = gBrowser.tabs.find(t => t.hasAttribute("zen-essential"))?.getBoundingClientRect();
   const essGap = firstEss ? Math.round(firstEss.top - nb.bottom) : null;
   ok("Calm: 12px between the URL bar and the Essentials (Quiet's bar shown)", essGap !== null && essGap >= 9 && essGap <= 15, `${essGap}px`);
