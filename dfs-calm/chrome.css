@@ -102,8 +102,8 @@
 }
 
 /* The space name heads its tabs instead of looking like one of them: no favicon-sized icon, small spaced capitals
-   in a quiet colour. Every space behaves like Zen's own space without an icon: on hover the name slides right and
-   the fold arrow slides in where the icon was (click the name to fold the pinned tabs); the ... menu keeps the
+   in a quiet colour. Every space behaves like Zen's own space without an icon:
+   the fold arrow sits faint where the icon was (click the name to fold the pinned tabs); the ... menu keeps the
    right end. Measured 2 Nov: name centre 24px under the Essentials tiles, the first tab's name 36px under the
    space name (tabs sit 40px apart), so a selected first tab doesn't press against it. Rim tried a hairline after
    the name and one above it (1.4) and dropped both. Notes: space-name.md */
@@ -123,23 +123,16 @@
     text-transform: uppercase;
     color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5)) !important;
   }
-  :root[zen-sidebar-expanded] zen-workspace .zen-current-workspace-indicator {
-    & .zen-current-workspace-indicator-stack:not([zen-emoji-open="true"]) {
-      margin-inline-end: calc(-1 * (var(--indicator-gap) + 16px)) !important;
-    }
-    & .zen-current-workspace-indicator-chevron {
-      display: flex !important;
-      opacity: 0;
-    }
+  /* The fold arrow always shows, in the name's quiet colour, where the icon was; full colour on hover (1.9.0, Rim
+     11 Dec: hidden, it left an odd gap before the name). */
+  :root[zen-sidebar-expanded] zen-workspace .zen-current-workspace-indicator .zen-current-workspace-indicator-chevron {
+    display: flex !important;
+    opacity: 1 !important;
+    color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5)) !important;
+    transition: color 0.15s ease;
   }
-  :root[zen-sidebar-expanded] :is(zen-workspace[haspinnedtabs] .zen-current-workspace-indicator:hover,
-                                  zen-workspace[collapsedpinnedtabs] .zen-current-workspace-indicator) {
-    & .zen-current-workspace-indicator-stack:not([zen-emoji-open="true"]) {
-      margin-inline-end: 0 !important;
-    }
-    & .zen-current-workspace-indicator-chevron {
-      opacity: 1;
-    }
+  :root[zen-sidebar-expanded] zen-workspace .zen-current-workspace-indicator:hover .zen-current-workspace-indicator-chevron {
+    color: inherit !important;
   }
 }
 
