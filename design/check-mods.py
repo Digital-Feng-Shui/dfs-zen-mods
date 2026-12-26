@@ -194,6 +194,21 @@ return (async () => {
   const moveMenu = $("#context_moveTabOptions"); await openSub(moveMenu);
   const rows = visible(moveMenu.menupopup), row = rows.find(c => /Second/.test(subName(c)));
   ok("Minimal Menus: Move to Space lists the spaces and nothing else", !!row && rows.every(c => gZenWorkspaces.getWorkspaces().some(w => subName(c).endsWith(w.name))), rows.map(subName).join(", ") || "(empty)");
+  // Zen's icons follow the text, by day and by night (they were black on a dark menu until 1.4.3). Measured in pixels:
+  // Zen doesn't report -moz-context-properties, so the styles alone can't tell.
+  const tint = {};
+  for (const [scheme, bg, ink] of [["dark", 30, "white"], ["light", 240, "black"]]) {
+    const holder = document.createElement("div"), item = document.createXULElement("menuitem"), pic = document.createElement("img");
+    holder.style.cssText = `position:fixed;left:0;top:0;width:64px;height:64px;z-index:99999;background:rgb(${bg},${bg},${bg});color:${ink}`;
+    item.setAttribute("image", "chrome://browser/skin/zen-icons/folder.svg"); item.style.cssText = "display:block;color:inherit;padding:0;margin:0";
+    pic.className = "menu-icon"; pic.src = item.getAttribute("image"); pic.style.cssText = "width:64px;height:64px;display:block;margin:0";
+    document.documentElement.append(holder); holder.append(item); item.replaceChildren(pic); await pic.decode().catch(() => {}); await wait(300); tick();
+    const shot = await window.browsingContext.currentWindowGlobal.drawSnapshot(new DOMRect(0, 0, 64, 64), 1, "rgb(255,0,0)");
+    const cx = new OffscreenCanvas(64, 64).getContext("2d"); cx.drawImage(shot, 0, 0);
+    const reds = cx.getImageData(0, 0, 64, 64).data.filter((_, i) => i % 4 === 0); holder.remove();
+    tint[scheme] = [Math.min(...reds), Math.max(...reds)];
+  }
+  ok("Minimal Menus: icons are light on a dark menu and dark on a light one", tint.dark[1] > 230 && tint.dark[0] >= 28 && tint.light[0] < 25, JSON.stringify(tint));
   let inside = [];
   if (row) {
     let pick = row;

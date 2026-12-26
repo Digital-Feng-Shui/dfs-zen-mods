@@ -114,3 +114,11 @@
   #toolbar-context-menu > #zen-toolbar-context-set-profile:not([hidden]),
   #zenWorkspaceMoreActions > #context_zenWorkspacesOpenInContainerTab:not([hidden]) { display: flex !important; }
 }
+
+/* ---- Zen's icons in the colour of the text ---- */
+/* The icons of spaces and folders take their colour from the menu, but Zen gives them none, so in the menus this mod
+   needs on a Mac (drawn by Zen, not by the system) they were black, also on a dark menu (Rim, 26 Dec 2026). */
+:is(menu, menuitem)[image*="/zen-icons/"] > .menu-icon {
+  -moz-context-properties: fill, fill-opacity;
+  fill: currentColor;
+}
