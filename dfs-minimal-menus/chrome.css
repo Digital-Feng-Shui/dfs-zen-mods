@@ -45,7 +45,11 @@
   content: "Move to Space";
   flex: 1;
 }
-#context_moveTabOptions menupopup > :not(menuitem.zen-workspace-context-menu-item) {
+/* Only the spaces inside. Older Zen lists each space as an item; since about 1.27 each space is a menu of its own
+   (a <menu> without an id) that holds Pinned, Unpinned, its folders and New Folder, which took over from Zen's separate
+   Move to Folder. So this looks at the first level only and leaves what is inside a space alone (1.4.2: the old rule
+   reached into every level and left the menu empty). */
+#context_moveTabOptions > menupopup > :not(menuitem.zen-workspace-context-menu-item, menu:not([id])) {
   display: none !important;
 }
 #tabContextMenu > #context_zenMoveToFolder {

@@ -177,11 +177,33 @@ return (async () => {
   gBrowser.selectedTab.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2, clientX: st.x + 20, clientY: st.y + 10, screenX: mozInnerScreenX + st.x + 20, screenY: mozInnerScreenY + st.y + 10 }));
   await wait(700); tick(); await wait(200); tick();
   const menuItems = shownIn(tabMenu); tabMenu.hidePopup(); await wait(300);
-  ok("Minimal Menus: tab menu is Move to Space, Move to Folder, Change Name, Change Icon, Mute Tab", JSON.stringify(menuItems) === JSON.stringify(["Move to Space", "Move to Folder", "Change Name", "Change Icon", "Mute Tab"]), menuItems.join(", "));
-  const moveSub = $("#context_moveTabOptions")?.menupopup;
-  const subStyled = moveSub && [...moveSub.children].some(c => cs(c).display !== "");  // a submenu never opened has no styles yet
-  const subShown = moveSub ? [...moveSub.children].filter(c => !c.hidden && cs(c).display !== "none") : [];
-  ok("Minimal Menus: Move to Space holds only spaces", subStyled ? subShown.every(c => c.classList.contains("zen-workspace-context-menu-item") && c.localName === "menuitem") : null, subStyled ? (subShown.map(c => c.label).join(", ") || "(no other space in the demo)") : "submenu not opened in this run, can't tell");
+  const wantTab = ["Move to Space", ...($("#context_zenMoveToFolder") ? ["Move to Folder"] : []), "Change Name", "Change Icon", "Mute Tab"];  // Zen 1.27 has no separate Move to Folder: folders are inside each space
+  ok("Minimal Menus: tab menu is " + wantTab.join(", "), JSON.stringify(menuItems) === JSON.stringify(wantTab), menuItems.join(", "));
+  // Move to Space, for real: a second space, open the submenu, move a tab there. (Until 26 Dec this only looked at the
+  // list and passed when it was never opened; Zen 1.27 rebuilt it, the mod hid all of it and nobody was told.)
+  const home = gZenWorkspaces.activeWorkspace;
+  await gZenWorkspaces.createAndSaveWorkspace("Second", undefined, true); await wait(800);
+  const second = gZenWorkspaces.getWorkspaces().find(w => w.name === "Second");
+  if (gZenWorkspaces.activeWorkspace !== home) { await gZenWorkspaces.changeWorkspaceWithID(home); await wait(800); }
+  const mover = gBrowser.visibleTabs.find(t => !t.pinned && !t.selected && !t.hasAttribute("zen-empty-tab")), mr = mover.getBoundingClientRect();
+  mover.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2, clientX: mr.x + 20, clientY: mr.y + 10, screenX: mozInnerScreenX + mr.x + 20, screenY: mozInnerScreenY + mr.y + 10 }));
+  await wait(700); tick();
+  const openSub = async m => { m.openMenu(true); await wait(700); tick(); await wait(200); tick(); };
+  const visible = p => [...p.children].filter(c => !c.hidden && cs(c).display !== "none" && c.localName !== "menuseparator");
+  const subName = c => c.getAttribute("label") || c.label || c.getAttribute("data-l10n-id");
+  const moveMenu = $("#context_moveTabOptions"); await openSub(moveMenu);
+  const rows = visible(moveMenu.menupopup), row = rows.find(c => /Second/.test(subName(c)));
+  ok("Minimal Menus: Move to Space lists the spaces and nothing else", !!row && rows.every(c => gZenWorkspaces.getWorkspaces().some(w => subName(c).endsWith(w.name))), rows.map(subName).join(", ") || "(empty)");
+  let inside = [];
+  if (row) {
+    let pick = row;
+    if (row.localName === "menu") { await openSub(row); inside = visible(row.menupopup).map(subName); pick = row.menupopup.querySelector('[data-l10n-id="zen-move-tab-unpinned"]'); }
+    pick.parentNode.activateItem(pick); await wait(1500); tick();
+  }
+  ok("Minimal Menus: Move to Space really moves the tab", mover.getAttribute("zen-workspace-id") === second.uuid, inside.length ? "inside a space: " + inside.join(", ") : "");
+  tabMenu.hidePopup(); await wait(300);
+  if (mover.getAttribute("zen-workspace-id") !== home) { await gZenWorkspaces.changeTabWorkspace(home, [mover]); await wait(500); }
+  if (gZenWorkspaces.activeWorkspace !== home) { await gZenWorkspaces.changeWorkspaceWithID(home); await wait(800); }
   const spaceMenu = $("#zenWorkspaceMoreActions");
   spaceMenu.openPopup($(".zen-workspaces-actions"), "after_start", 0, 0, false, false, null); await wait(700); tick(); await wait(200); tick();
   const spaceItems = shownIn(spaceMenu); spaceMenu.hidePopup(); await wait(300);

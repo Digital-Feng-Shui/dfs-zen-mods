@@ -63,13 +63,13 @@
     "readme": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-minimal-menus/readme.md",
     "preferences": "https://raw.githubusercontent.com/Digital-Feng-Shui/dfs-zen-mods/main/dfs-minimal-menus/preferences.json",
     "author": "Digital Feng Shui",
-    "version": "1.4.1",
+    "version": "1.4.2",
     "image": "",
     "tags": [
       "menus",
       "calm"
     ],
     "createdAt": "2026-11-25",
-    "updatedAt": "2026-11-25"
+    "updatedAt": "2026-12-26"
   }
 }

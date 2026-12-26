@@ -14,4 +14,4 @@ A calmer Zen for everyone, with nothing to learn first. Eight settings in Settin
 
 Replaces the Ghost Tabs, Tab Text Size, Better Tab Indicators and Disable Status Bar mods. Ready for the next level? Add DFS Hotkey Mode.
 
-By Digital Feng Shui. v1.8.1, 2 Dec 2026.
+By Digital Feng Shui. v1.9.0, 11 Dec 2026.

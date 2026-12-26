@@ -7,7 +7,7 @@ Four mods for [Zen Browser](https://zen-browser.app), by [Digital Feng Shui](htt
 | [DFS Calm](dfs-calm) | Everyone | A calmer sidebar: a clear selected tab, sleeping tabs that fade, one text size, small buttons that wait until you hover, tidy margins, no link preview. |
 | [DFS Hotkey Mode](dfs-quiet) | Hotkey people | Hides the buttons a shortcut covers (back, forward, reload and more) and keeps the URL bar row closed: ⌘T and ⌘L open it over the page. |
 | [DFS Improved Control+Tab](dfs-nav-panel) | Everyone | A better Ctrl Tab: your recent tabs as big previews in a grid, centred on the page. |
-| [DFS Minimal Menus](dfs-minimal-menus) | Anyone who wants less | Right-click menus with only what you can't do another way: Move to Space, Move to Folder, Change Name, Change Icon; a shorter space menu; New Folder on top when you right-click the sidebar. On a Mac it also needs two about:config switches (see its readme). |
+| [DFS Minimal Menus](dfs-minimal-menus) | Anyone who wants less | Right-click menus with only what you can't do another way: Move to Space (and its folders), Change Name, Change Icon; a shorter space menu; New Folder on top when you right-click the sidebar. On a Mac it also needs two about:config switches (see its readme). |
 
 Start with DFS Calm, Improved Control+Tab and Minimal Menus. Add DFS Hotkey Mode once ⌘T and ⌘L are habits.
 
