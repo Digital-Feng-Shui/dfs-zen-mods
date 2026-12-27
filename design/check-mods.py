@@ -219,6 +219,28 @@ return (async () => {
   tabMenu.hidePopup(); await wait(300);
   if (mover.getAttribute("zen-workspace-id") !== home) { await gZenWorkspaces.changeTabWorkspace(home, [mover]); await wait(500); }
   if (gZenWorkspaces.activeWorkspace !== home) { await gZenWorkspaces.changeWorkspaceWithID(home); await wait(800); }
+  // One click on a space (1.5): with the setting on, the space's own list holds the one right choice and the tab keeps its kind
+  await setPref("mod.dfs-menus.one-click-space", true);
+  for (const wantPinned of [false, true]) {
+    const t = gBrowser.visibleTabs.find(x => !x.selected && !!x.pinned === wantPinned && !x.hasAttribute("zen-essential") && !x.hasAttribute("zen-empty-tab") && !x.group && x.getAttribute("zen-workspace-id") === home);
+    if (!t) { ok("Minimal Menus setting: one click on a space, " + (wantPinned ? "pinned" : "normal") + " tab", null, "no such tab"); continue; }
+    const r = t.getBoundingClientRect();
+    t.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2, clientX: r.x + 20, clientY: r.y + 10, screenX: mozInnerScreenX + r.x + 20, screenY: mozInnerScreenY + r.y + 10 }));
+    await wait(700); tick(); await openSub(moveMenu);
+    const space = visible(moveMenu.menupopup).find(c => /Second/.test(subName(c)));
+    if (space?.localName !== "menu") { ok("Minimal Menus setting: one click on a space", null, "this Zen lists spaces as plain items"); tabMenu.hidePopup(); await wait(300); continue; }
+    await openSub(space);
+    const left = visible(space.menupopup), rowW = space.getBoundingClientRect().width, listW = space.menupopup.getBoundingClientRect().width;
+    const shift = cs(space.menupopup).marginInlineStart;
+    if (left[0]) { space.menupopup.activateItem(left[0]); await wait(1500); tick(); }
+    ok("Minimal Menus setting: one click on a space, " + (wantPinned ? "pinned tab stays pinned" : "normal tab stays unpinned"),
+      left.length === 1 && t.getAttribute("zen-workspace-id") === second.uuid && !!t.pinned === wantPinned && Math.abs(rowW - listW) <= 1 && shift === `-${Math.round(rowW)}px`,
+      `${left.map(subName).join(", ")}; row ${rowW}px, list ${listW}px, moved ${shift}`);
+    tabMenu.hidePopup(); await wait(300);
+    if (t.getAttribute("zen-workspace-id") !== home) { await gZenWorkspaces.changeTabWorkspace(home, [t]); await wait(500); }
+    if (gZenWorkspaces.activeWorkspace !== home) { await gZenWorkspaces.changeWorkspaceWithID(home); await wait(800); }
+  }
+  await setPref("mod.dfs-menus.one-click-space", false);
   const spaceMenu = $("#zenWorkspaceMoreActions");
   spaceMenu.openPopup($(".zen-workspaces-actions"), "after_start", 0, 0, false, false, null); await wait(700); tick(); await wait(200); tick();
   const spaceItems = shownIn(spaceMenu); spaceMenu.hidePopup(); await wait(300);

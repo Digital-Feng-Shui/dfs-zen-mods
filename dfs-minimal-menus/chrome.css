@@ -52,6 +52,51 @@
 #context_moveTabOptions > menupopup > :not(menuitem.zen-workspace-context-menu-item, menu:not([id])) {
   display: none !important;
 }
+/* One click on a space moves the tab (1.5, a setting, off by default; Rim, 27 Dec: "when I move to a space, I just want
+   it to move to the space ... if it was already pinned, stay with pinned"). A stylesheet can't give a space a click of
+   its own, but Zen opens the space's own list as soon as the mouse is on it. So that list lies exactly over the row,
+   can't be seen, and holds one choice: Pinned for a pinned tab, Unpinned for any other. The click on the row lands
+   there. It is not fully clear on purpose: a Mac lets clicks fall through a window with nothing in it. Folders and New
+   Folder are out of reach in this mode; drag a tab onto a folder instead. */
+@media (-moz-pref("mod.dfs-menus.one-click-space")) {
+  /* a fixed width, so the list (190px) is as wide as the row; long names end in dots */
+  #context_moveTabOptions > menupopup:has(> menu:not([id]) > menupopup > [data-l10n-id="zen-move-tab-unpinned"]) {
+    width: 200px;
+  }
+  #context_moveTabOptions > menupopup > menu:not([id]) > menupopup:has(> [data-l10n-id="zen-move-tab-unpinned"]) {
+    appearance: none !important;
+    width: 190px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    margin-inline-start: -190px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: rgba(128, 128, 128, 0.02) !important;
+    --panel-background: rgba(128, 128, 128, 0.02) !important;
+    --panel-border-color: transparent !important;
+    --panel-shadow: none !important;
+    --panel-padding: 0 !important;
+    --panel-padding-block: 0 !important;
+    -moz-window-shadow: none !important;
+  }
+  #context_moveTabOptions > menupopup > menu:not([id]) > menupopup > :not([data-l10n-id="zen-move-tab-pinned"], [data-l10n-id="zen-move-tab-unpinned"]) {
+    display: none !important;
+  }
+  #context_moveTabOptions > menupopup > menu:not([id]) > menupopup > menuitem {
+    opacity: 0 !important;
+  }
+  /* The tab is pinned when Zen offers to unpin it. */
+  #tabContextMenu:has(> :is(#context_unpinTab, #context_unpinSelectedTabs):not([hidden])) #context_moveTabOptions [data-l10n-id="zen-move-tab-unpinned"],
+  #tabContextMenu:not(:has(> :is(#context_unpinTab, #context_unpinSelectedTabs):not([hidden]))) #context_moveTabOptions [data-l10n-id="zen-move-tab-pinned"] {
+    display: none !important;
+  }
+  /* The space the tab is in already: nothing to do there, so it is faint. */
+  #tabContextMenu:has(> :is(#context_unpinTab, #context_unpinSelectedTabs):not([hidden])) #context_moveTabOptions > menupopup > menu:has(> menupopup > [data-l10n-id="zen-move-tab-pinned"][disabled]),
+  #tabContextMenu:not(:has(> :is(#context_unpinTab, #context_unpinSelectedTabs):not([hidden]))) #context_moveTabOptions > menupopup > menu:has(> menupopup > [data-l10n-id="zen-move-tab-unpinned"][disabled]) {
+    opacity: 0.45;
+  }
+}
 #tabContextMenu > #context_zenMoveToFolder {
   order: -1;
 }

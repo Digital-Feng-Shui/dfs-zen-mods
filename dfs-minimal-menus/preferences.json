@@ -1,5 +1,11 @@
 [
   {
+    "property": "mod.dfs-menus.one-click-space",
+    "label": "One click on a space moves the tab there",
+    "type": "checkbox",
+    "defaultValue": false
+  },
+  {
     "property": "mod.dfs-menus.close-tab",
     "label": "Close Tab in the tab menu",
     "type": "checkbox",
